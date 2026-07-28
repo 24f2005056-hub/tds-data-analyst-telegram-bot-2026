@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: telegram-data-analyst-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true
+      - key: REPLY_CONTRACT
+        value: wrapped
+      - key: OPENAI_MODEL
+        value: gpt-5.6-sol
+      - key: LOG_PATH
+        value: data/run.jsonl
